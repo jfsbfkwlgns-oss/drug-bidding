@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  开发模式配置：reloadable="true" 让 Tomcat 监视 WEB-INF/classes 下的字节码。
+  改完 Java 源码、执行一次 build.bat 编译后，Tomcat 会在几秒内自动重载本应用，
+  不需要重启 Tomcat9 服务（也就不需要管理员权限）。
+  JSP 页面本身由 Jasper 实时编译，改完刷新浏览器即可，连编译都不用。
+-->
+<Context reloadable="true">
+</Context>

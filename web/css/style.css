@@ -1,0 +1,311 @@
+/* =====================================================================
+   药品在线招投标系统  全局样式
+   设计原则：不引入任何前端框架，纯手写 CSS，保证在断网的教学机房也能正常显示。
+   配色：主色 #1a6b8a（药企常用的冷蓝绿），强调色 #d9822b
+   ===================================================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: #2c3e50;
+    background: #f4f6f9;
+    line-height: 1.7;
+}
+
+a { color: #1a6b8a; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------------------------- 顶部导航 ---------------------------- */
+.navbar {
+    background: #1a6b8a;
+    color: #fff;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+}
+
+.navbar .brand {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-right: 32px;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.navbar .brand span { color: #ffd28a; }
+
+.navbar nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+
+.navbar nav a {
+    color: #d8e9f0;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background .15s;
+}
+
+.navbar nav a:hover { background: rgba(255, 255, 255, .14); text-decoration: none; }
+.navbar nav a.active { background: rgba(255, 255, 255, .22); color: #fff; font-weight: 600; }
+
+.navbar .who { font-size: 13px; color: #cfe3ec; white-space: nowrap; }
+.navbar .who b { color: #fff; font-weight: 600; }
+.navbar .who a { color: #ffd28a; margin-left: 10px; }
+
+/* ---------------------------- 版心 ---------------------------- */
+.container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+.page-title { font-size: 20px; font-weight: 700; margin: 4px 0 16px; color: #16485c; }
+.page-title small { font-size: 13px; font-weight: 400; color: #7b8c98; margin-left: 10px; }
+
+/* ---------------------------- 卡片 ---------------------------- */
+.card {
+    background: #fff;
+    border: 1px solid #e3e9ee;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.card > h3 {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border-bottom: 1px solid #eef2f5;
+    background: #fafcfd;
+    color: #16485c;
+}
+
+.card > .card-body { padding: 18px; }
+.card > .card-body.tight { padding: 0; }
+
+/* ---------------------------- 统计块 ---------------------------- */
+.stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+
+.stat {
+    flex: 1 1 190px;
+    background: #fff;
+    border: 1px solid #e3e9ee;
+    border-left: 4px solid #1a6b8a;
+    border-radius: 6px;
+    padding: 16px 18px;
+}
+
+.stat .num { font-size: 27px; font-weight: 700; color: #1a6b8a; line-height: 1.2; }
+.stat .label { font-size: 13px; color: #7b8c98; margin-top: 4px; }
+.stat.warn { border-left-color: #d9822b; }
+.stat.warn .num { color: #d9822b; }
+.stat.ok { border-left-color: #2e8b57; }
+.stat.ok .num { color: #2e8b57; }
+
+/* ---------------------------- 表格 ---------------------------- */
+table.grid { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+
+table.grid th {
+    background: #f0f5f8;
+    color: #16485c;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #dde6ec;
+    white-space: nowrap;
+}
+
+table.grid td { padding: 9px 12px; border-bottom: 1px solid #edf1f4; vertical-align: middle; }
+table.grid tr:last-child td { border-bottom: none; }
+table.grid tbody tr:hover { background: #f8fbfc; }
+table.grid .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+table.grid .center { text-align: center; }
+
+table.kv { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.kv th {
+    width: 150px;
+    background: #f7fafb;
+    text-align: right;
+    padding: 9px 14px;
+    font-weight: 500;
+    color: #5c6f7b;
+    border-bottom: 1px solid #eef2f5;
+}
+table.kv td { padding: 9px 14px; border-bottom: 1px solid #eef2f5; }
+
+/* ---------------------------- 状态徽标 ---------------------------- */
+.badge {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 19px;
+    white-space: nowrap;
+}
+
+.badge.blue   { background: #e6f2f7; color: #1a6b8a; }
+.badge.gray   { background: #eceff1; color: #6b7c88; }
+.badge.green  { background: #e7f5ec; color: #2e8b57; }
+.badge.orange { background: #fdf0e2; color: #c06e18; }
+.badge.red    { background: #fdeaea; color: #c0392b; }
+
+/* ---------------------------- 按钮 ---------------------------- */
+.btn {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid #1a6b8a;
+    border-radius: 4px;
+    background: #1a6b8a;
+    color: #fff;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    transition: background .15s, opacity .15s;
+}
+
+.btn:hover { background: #155a75; text-decoration: none; color: #fff; }
+.btn.ghost { background: #fff; color: #1a6b8a; }
+.btn.ghost:hover { background: #eef6f9; }
+.btn.danger { background: #c0392b; border-color: #c0392b; }
+.btn.danger:hover { background: #a5301f; }
+.btn.warn { background: #d9822b; border-color: #d9822b; }
+.btn.warn:hover { background: #bd6f1c; }
+.btn.sm { padding: 3px 10px; font-size: 12.5px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    background: #fafcfd;
+    border-bottom: 1px solid #eef2f5;
+}
+
+.toolbar input[type="text"], .toolbar select {
+    padding: 6px 10px;
+    border: 1px solid #cdd8e0;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-family: inherit;
+}
+
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---------------------------- 表单 ---------------------------- */
+.form-row { display: flex; margin-bottom: 14px; align-items: flex-start; }
+
+.form-row > label {
+    width: 130px;
+    flex: none;
+    text-align: right;
+    padding-right: 14px;
+    padding-top: 7px;
+    color: #5c6f7b;
+    font-size: 13.5px;
+}
+
+.form-row .field { flex: 1; max-width: 520px; }
+.form-row .field input[type="text"],
+.form-row .field input[type="password"],
+.form-row .field input[type="number"],
+.form-row .field input[type="date"],
+.form-row .field input[type="email"],
+.form-row .field select,
+.form-row .field textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #cdd8e0;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-family: inherit;
+    background: #fff;
+}
+
+.form-row .field textarea { min-height: 90px; resize: vertical; }
+.form-row .field input:focus, .form-row .field textarea:focus, .form-row .field select:focus {
+    outline: none;
+    border-color: #1a6b8a;
+    box-shadow: 0 0 0 2px rgba(26, 107, 138, .12);
+}
+
+.form-row .hint { font-size: 12.5px; color: #8c9ba5; margin-top: 5px; }
+.form-row .req { color: #c0392b; margin-left: 2px; }
+.form-actions { padding-left: 130px; display: flex; gap: 10px; }
+
+/* ---------------------------- 提示条 ---------------------------- */
+.alert {
+    padding: 10px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    border-left: 4px solid;
+}
+
+.alert.ok  { background: #eef8f1; border-color: #2e8b57; color: #256b44; }
+.alert.err { background: #fdf0ef; border-color: #c0392b; color: #a5301f; }
+
+/* ---------------------------- 空状态 ---------------------------- */
+.empty { padding: 40px 20px; text-align: center; color: #9aa9b3; font-size: 13.5px; }
+
+/* ---------------------------- 登录/注册 ---------------------------- */
+.auth-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e8f1f5 0%, #f4f6f9 55%, #eaf3f0 100%);
+    padding: 24px;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 430px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(22, 72, 92, .12);
+    padding: 32px 34px 28px;
+}
+
+.auth-box.wide { max-width: 620px; }
+.auth-box h1 { font-size: 21px; color: #16485c; text-align: center; margin-bottom: 6px; }
+.auth-box .sub { text-align: center; color: #8c9ba5; font-size: 12.5px; margin-bottom: 24px; }
+.auth-box .form-row > label { width: 92px; }
+.auth-box .form-actions { padding-left: 92px; }
+.auth-box .form-actions .btn { width: 100%; text-align: center; padding: 9px; }
+.auth-box .foot { text-align: center; margin-top: 18px; font-size: 13px; color: #7b8c98; }
+.auth-box .demo {
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: #f7fafb;
+    border: 1px dashed #cdd8e0;
+    border-radius: 5px;
+    font-size: 12.5px;
+    color: #6b7c88;
+    line-height: 1.9;
+}
+
+/* ---------------------------- 留言 ---------------------------- */
+.msg-item { padding: 14px 18px; border-bottom: 1px solid #eef2f5; }
+.msg-item:last-child { border-bottom: none; }
+.msg-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.msg-head .title { font-weight: 600; color: #16485c; font-size: 14px; }
+.msg-meta { font-size: 12.5px; color: #93a3ad; }
+.msg-body { margin: 6px 0 8px; color: #3c4d59; white-space: pre-wrap; word-break: break-word; }
+.msg-reply {
+    margin: 8px 0 0 22px;
+    padding: 9px 12px;
+    background: #f7fafb;
+    border-left: 3px solid #cdd8e0;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+}
+.msg-reply .who { color: #1a6b8a; font-weight: 600; margin-right: 6px; }
+
+/* ---------------------------- 错误页 ---------------------------- */
+.err-page { text-align: center; padding: 70px 20px; }
+.err-page .code { font-size: 54px; font-weight: 700; color: #cdd8e0; line-height: 1; }
+.err-page h2 { font-size: 19px; color: #16485c; margin: 14px 0 8px; }
+.err-page p { color: #7b8c98; margin-bottom: 22px; }

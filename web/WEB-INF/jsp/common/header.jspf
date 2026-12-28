@@ -1,0 +1,61 @@
+<%@ page import="com.drug.entity.User" %>
+<%
+    /* ------------------------------------------------------------------
+       公共头部：导航条 + 全局提示条
+       本文件以 include 指令静态包含进各页面，其中声明的变量在包含页可直接使用。
+       注意：JSP 的脚本片段遇到结束标记就会截断，因此注释里不能出现标签原文。
+       ------------------------------------------------------------------ */
+    User curUser = (User) session.getAttribute("loginUser");
+    String ctx = request.getContextPath();
+    String uri = request.getRequestURI();
+    String flashMsg = (String) session.getAttribute("flashMsg");
+    String flashType = (String) session.getAttribute("flashType");
+    session.removeAttribute("flashMsg");
+    session.removeAttribute("flashType");
+    String qs = request.getQueryString() == null ? "" : request.getQueryString();
+    String active = uri + (qs.isEmpty() ? "" : "?" + qs);
+
+    /* 全站统一日期格式，放头部声明，各页面直接用，避免每个页面各写一套 */
+    java.text.SimpleDateFormat fmtDate = new java.text.SimpleDateFormat("yyyy-MM-dd");
+    java.text.SimpleDateFormat fmtTime = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm");
+    java.text.DecimalFormat fmtMoney = new java.text.DecimalFormat("#,##0.00");
+%>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药品在线招投标系统</title>
+    <link rel="stylesheet" href="<%= ctx %>/css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="brand">药品<span>在线招投标</span>系统</div>
+    <nav>
+        <a href="<%= ctx %>/index" class="<%= uri.endsWith("/index") ? "active" : "" %>">工作台</a>
+        <a href="<%= ctx %>/tender?action=list" class="<%= uri.endsWith("/tender") ? "active" : "" %>">招标信息</a>
+        <% if (curUser != null && curUser.getRole() == 1) { %>
+            <a href="<%= ctx %>/bid?action=mine" class="<%= uri.endsWith("/bid") ? "active" : "" %>">我的投标</a>
+        <% } %>
+        <% if (curUser != null && curUser.getRole() == 2) { %>
+            <a href="<%= ctx %>/tender?action=form">发布招标</a>
+        <% } %>
+        <a href="<%= ctx %>/message" class="<%= uri.endsWith("/message") ? "active" : "" %>">留言板</a>
+        <% if (curUser != null && curUser.getRole() == 9) { %>
+            <a href="<%= ctx %>/user?action=list" class="<%= uri.endsWith("/user") ? "active" : "" %>">单位管理</a>
+            <a href="<%= ctx %>/user?action=logs">操作日志</a>
+        <% } %>
+    </nav>
+    <div class="who">
+        <% if (curUser != null) { %>
+            <b><%= com.drug.servlet.Web.esc(curUser.getUnitName()) %></b>
+            （<%= curUser.getRoleName() %>）
+            <a href="<%= ctx %>/profile">个人资料</a>
+            <a href="<%= ctx %>/logout">退出</a>
+        <% } %>
+    </div>
+</div>
+<div class="container">
+<% if (flashMsg != null) { %>
+    <div class="alert <%= "err".equals(flashType) ? "err" : "ok" %>"><%= com.drug.servlet.Web.esc(flashMsg) %></div>
+<% } %>

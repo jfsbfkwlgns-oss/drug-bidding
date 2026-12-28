@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "① 构建并热部署（Ctrl+Shift+B）",
+      "detail": "编译 src 下的 Java 源码到 Tomcat，同步 JSP/CSS，Tomcat 自动重载，等 3~5 秒刷新浏览器即可",
+      "type": "shell",
+      "command": "D:\\python-envs\\default\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}\\..\\..\\tools\\build.py",
+        "${workspaceFolder}\\..\\.."
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "② 在浏览器打开系统",
+      "detail": "直接打开 http://localhost:8080/drug-bidding/",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "start", "http://localhost:8080/drug-bidding/"],
+      "presentation": {
+        "reveal": "never"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "③ 启动演示服务（需管理员确认）",
+      "detail": "启动 MySQL80 与 Tomcat9 两个 Windows 服务，会弹一次 UAC",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "\"${workspaceFolder}\\..\\..\\run-demo.bat\""],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
